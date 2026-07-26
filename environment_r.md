@@ -1,7 +1,5 @@
 # R Dependencies
 
-R does not have a single universal lockfile convention as widely used as Python's `requirements.txt`, so R package dependencies are listed here instead.
-
 ## Required packages
 
 | Package | Source | Used in |
