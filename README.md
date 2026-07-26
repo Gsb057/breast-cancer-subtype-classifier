@@ -246,7 +246,7 @@ To verify the instructions above actually work for someone who isn't me, I clone
 - `output/` and `data_clean/` don't exist on a fresh clone and must be created manually before running the scripts (now noted above).
 - `02_differential_exp.r` was reading `gene_symbol_map.csv` from the wrong folder — fixed to read from `models/`, where the file is actually committed.
 - `04_geo_external_data.R` had a hardcoded local path — replaced with a relative path.
-- `04_geo_external_data.R` never saved the `.rds` version of the GEO expression matrix that `05_prepare_external_validation.r` expects — added the missing `saveRDS()` call.
+- `04_geo_external_data.R` never saved the `.rds` version of the GEO expression matrix that `05_prepare_external_validation.r` expects — added the missing `saveRDS()` call.(now fixed)
 - Scripts assume the working directory is the project root, not `scripts/` — worth knowing if a script fails on a path that looks correct.
 
 **Result:** the full pipeline (`01 → 02 → 04 → 05 → 03 → 06`) ran end-to-end on freshly downloaded data. Internal TCGA test accuracy reproduced at 100% across all four models. External validation (GSE96058) reproduced at 98.74% accuracy, ROC-AUC 0.9997 — close to but not identical to the original run's 98.45% / 0.9997. The small difference is expected: `HGNChelper`'s symbol database can change over time, so re-running gene symbol correction selected a slightly different (3,291 vs. 3,350) but overlapping gene set, and the downstream train/test split reflects this. Core conclusions reproduced correctly; exact numbers were not expected to match precisely.
