@@ -5,3 +5,9 @@ clear_algo.txt
 report.txt
 data_clean/
 .vscode/
+checkpoint.RData
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/

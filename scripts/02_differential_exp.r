@@ -7,7 +7,8 @@ meta_data <- read.csv("output/train_y.csv")
 rownames(exp_df) <- exp_df[, 1]
 exp_df <- exp_df[, -1]
 
-gene_map <- read.csv("output/gene_symbol_map.csv")
+#changing the old name in expression file to new gene names.
+gene_map <- read.csv("models/gene_symbol_map.csv")
 
 for (i in seq_len(nrow(gene_map))){
   old_name <- gene_map$x[i]
@@ -64,6 +65,7 @@ test_exp <- read.csv("output/test_X.csv")
 rownames(test_exp) <- test_exp[, 1]
 test_exp <- test_exp[, -1]
 
+#do the same new names changing step for testX
 for (i in seq_len(nrow(gene_map))){
   old_name <- gene_map$x[i]
   new_name <- gene_map$Suggested.Symbol[i]

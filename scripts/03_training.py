@@ -5,6 +5,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 import numpy as np
 import joblib
+from sklearn.metrics import ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
 
 #read the files needed and store them in variables.
 exp_train = pandas.read_csv("output/matching_train_x.csv", index_col= 0)
@@ -14,19 +16,19 @@ meta_train = pandas.read_csv("output/train_y.csv", index_col= 0)
 meta_test = pandas.read_csv("output/test_y.csv", index_col= 0)
 
 #verify the loaded dataframes.
-'''
+
 print(exp_test.head())
 print(exp_train.head())
 print(meta_test.head())
 print(meta_train.head())
-'''
+
 #alignment check
-'''
+
 alignment_check_train = exp_train.index.equals(meta_train.index)
 alignment_check_test = exp_test.index.equals(meta_test.index)
 print(alignment_check_test)
 print(alignment_check_train)
-'''
+
 
 #Train base logistic regression model first.
 
@@ -38,7 +40,7 @@ l_r_model.fit(exp_train, meta_train.values.ravel()) #values.ravel() strips the f
 prediction = l_r_model.predict(exp_test)
 
 #prediction accuracy for normal logisticregression is 116/116. checked everything and no data leakage or any other problem, the training dataset is powerful.
-'''list1 = np.array(prediction)
+list1 = np.array(prediction)
 list2 = np.array(meta_test.values.ravel())
 
 match = np.sum(list1 == list2)
@@ -61,7 +63,7 @@ print(exp_test.index[:5])
 print(meta_test.index[:5])
 
 print(exp_train.shape)
-print(exp_test.shape)'''
+print(exp_test.shape)
 
 #Train balanced logistic regression model
 
@@ -71,21 +73,21 @@ bal_l_r_model.fit(exp_train, meta_train.values.ravel())
 bal_prediction = bal_l_r_model.predict(exp_test)
 
 #prediction accuracy for balanced logisticregression is also 116/116.
-'''list1 = np.array(bal_prediction)
+list1 = np.array(bal_prediction)
 list2 = np.array(meta_test.values.ravel())
 
 match = np.sum(list1 == list2)
 mismatch = np.sum(list1 != list2)
 
 print("Correct: ", match)
-print("Incorrect: ", mismatch)'''
+print("Incorrect: ", mismatch)
 
 # Check the class encoding and number of learned gene weights.
 # classes_ shows which subtype is treated as the positive class.
 # coef_ contains one learned weight for each input gene.
-'''print(l_r_model.classes_)
+print(l_r_model.classes_)
 print(l_r_model.coef_.shape)
-print(bal_l_r_model.coef_.shape)'''
+print(bal_l_r_model.coef_.shape)
 
 # Extract and interpret the features learned by the Logistic Regression model.
 # Logistic Regression assigns a coefficient (weight) to each gene.
@@ -105,10 +107,10 @@ coef_table = pandas.DataFrame({
 ascending_coef = coef_table.sort_values("Coef", ascending= True)
 descending_coef = coef_table.sort_values("Coef", ascending= False)
 
-'''print("Top Basal-associated genes(normal_logistic_reg):")
+print("Top Basal-associated genes(normal_logistic_reg):")
 print(ascending_coef.head())
 print("Top LumA-associated genes(normal_logistic_reg):")
-print(descending_coef.head())'''
+print(descending_coef.head())
 
 # Repeat the coefficient extraction for the balanced Logistic Regression model
 # to determine whether class weighting changes the learned gene importance.
@@ -120,10 +122,10 @@ bal_coef_table = pandas.DataFrame({
 ascending_bal_coef = bal_coef_table.sort_values("Coef", ascending=True)
 descending_bal_coef = bal_coef_table.sort_values("Coef", ascending=False)
 
-'''print("Top Basal-associated genes(balanced_logistic_reg):")
+print("Top Basal-associated genes(balanced_logistic_reg):")
 print(ascending_bal_coef.head())
 print("Top LumA-associated genes(balanced_logistic_reg):")
-print(descending_bal_coef.head())'''
+print(descending_bal_coef.head())
 
 #creating confusion matrix for both normal and balanced logistic regression models.
 normal_l_r_confusion_matrix = confusion_matrix(meta_test.values.ravel(), prediction)
@@ -133,23 +135,28 @@ balanced_l_r_confusion_matrix = confusion_matrix(meta_test.values.ravel(), bal_p
 normal_l_r_accuracy = accuracy_score(meta_test.values.ravel(), prediction)
 balanced_l_r_accuracy = accuracy_score(meta_test.values.ravel(), bal_prediction)
 
-'''
+disp = ConfusionMatrixDisplay(confusion_matrix=normal_l_r_confusion_matrix, display_labels=l_r_model.classes_)
+disp.plot(cmap="Blues")
+plt.title("Confusion Matrix — TCGA Internal Test Set (Logistic Regression)")
+plt.savefig("figures/confusion_matrix_tcga.png", dpi=150, bbox_inches="tight")
+plt.close()
+
 print("Normal Logistic regression confusion matrix: ")
 print(normal_l_r_confusion_matrix)
 print("Balanced Logistic regression confusion matrix: ")
 print(balanced_l_r_confusion_matrix)
 print("l_r_model classes: ")
-print(l_r_model.classes_)'''
+print(l_r_model.classes_)
 
 #getting precision recall f1 score for both logistic model
 normal_l_r_classification_report = classification_report(meta_test.values.ravel(), prediction, output_dict= True)
 balanced_l_r_classification_report = classification_report(meta_test.values.ravel(), bal_prediction, output_dict= True)
 
-'''
+
 print("Normal Logistic regression classification report: ")
-print(normal_l_r_classification)
+print(normal_l_r_classification_report)
 print("Balanced Logistic regression classification report: ")
-print(balanced_l_r_classification)'''
+print(balanced_l_r_classification_report)
 
 #Train and predict using random forest classifier
 
@@ -196,7 +203,7 @@ comparison_table = pandas.DataFrame({
     "F1-score": f1_score_overall
 })
 
-#print(comparison_table)
+print(comparison_table)
 
 #logistic regression model was selected, saving the trained model for future use.
 joblib.dump(l_r_model, 'models/logistic_regression_model.pkl')

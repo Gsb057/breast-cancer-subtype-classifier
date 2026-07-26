@@ -4,6 +4,7 @@ from sklearn.metrics import (
     accuracy_score, confusion_matrix, classification_report, 
     roc_curve, auc, ConfusionMatrixDisplay, roc_auc_score
 )
+import matplotlib.pyplot as plt
 
 model = joblib.load('models/logistic_regression_model.pkl')
 
@@ -23,6 +24,13 @@ print("Classification Report: ")
 print(classification_report(true_y, prediction))
 print("Confusion Matrix: ")
 print(confusion_matrix(true_y, prediction))
+
+cm = confusion_matrix(true_y, prediction)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=model.classes_)
+disp.plot(cmap="Blues")
+plt.title("Confusion Matrix — External Validation (GSE96058)")
+plt.savefig("figures/confusion_matrix_geo.png", dpi=150, bbox_inches="tight")
+plt.close()
 
 y_probs = model.predict_proba(ext_test_x)[:, 1]
 

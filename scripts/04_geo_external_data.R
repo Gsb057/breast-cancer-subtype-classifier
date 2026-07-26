@@ -20,7 +20,7 @@ cat("Filtered samples:", length(sample_ids), "\n")
 print(table(pheno_filtered$`pam50 subtype:ch1`))
 
 #Step 3: Peek at expression file header
-expr_path <- "C:/Users/sathy/Downloads/GSE96058_gene_expression_3273_samples_and_136_replicates_transformed.csv.gz"
+expr_path <- "raw_data/GSE96058_gene_expression_3273_samples_and_136_replicates_transformed.csv/GSE96058_gene_expression_3273_samples_and_136_replicates_transformed.csv"
 
 header <- fread(expr_path, nrows = 0)
 cat("First 5 columns of expression file:\n")
@@ -43,7 +43,9 @@ print(dim(expr_filtered))
 dir.create("data_clean", showWarnings = FALSE)
 
 fwrite(expr_filtered, "data_clean/GSE96058_expr_LumA_Basal.csv")
-write.csv(pheno_filtered, "data_clean/GSE96058_pheno_LumA_Basal.csv", row.names = FALSE)
+write.csv(pheno_filtered,
+          "data_clean/GSE96058_pheno_LumA_Basal.csv",
+           row.names = FALSE)
 
 cat("Saved filtered expression + phenotype files to data_clean/\n")
 
