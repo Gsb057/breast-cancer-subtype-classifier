@@ -277,5 +277,3 @@ To verify the instructions above actually work for someone who isn't me, I clone
 - `HGNChelper`: R package for correcting outdated/malformed gene symbols against current HGNC nomenclature.
 
 ---
-
-*This project was built independently as part of a bioinformatics portfolio. See `PROJECT_SUMMARY.md` for a condensed summary suitable for CVs and applications.*
