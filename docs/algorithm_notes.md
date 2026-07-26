@@ -232,8 +232,8 @@ Key concepts to remember:
 6. Generate predictions using `ext_test_X`. ✅
 7. Compare predicted subtypes with `ext_test_Y`. ✅
 8. Evaluate external validation performance: accuracy, confusion matrix, precision, recall, F1-score, ROC curve and AUC. ✅
-9. Interpret the results and compare external performance with internal TCGA test performance.
-   - Clean code
-   - Push remaining files to git
-   - Write a script for users to use this model
-   - Documentation
+9. Interpret the results and compare external performance with internal TCGA test performance.✅
+   - Clean code✅
+   - Push remaining files to git✅
+   - Write a script for users to use this model✅
+   - Documentation✅
