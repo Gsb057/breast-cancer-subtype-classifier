@@ -17,13 +17,3 @@ BiocManager::install(c("limma", "GEOquery"))
 install.packages("data.table")
 install.packages("HGNChelper")  # only needed if regenerating gene_symbol_map.csv
 ```
-
-## Recording exact versions used
-
-For full reproducibility, run this after installing and paste the output here (or in a `sessionInfo.txt` file) once finalized:
-
-```r
-sessionInfo()
-```
-
-This records exact R version, OS, and package versions used to produce the results in this repository.
