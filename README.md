@@ -57,8 +57,6 @@ using the same gene panel (HGNC symbol harmonization)
 External validation on 2,069 unseen GEO samples
 ```
 
-*(Suggested figure: a clean version of this diagram as `figures/pipeline_workflow.png`, placed here.)*
-
 ## Repository Structure
 
 ```
@@ -67,6 +65,7 @@ breast-cancer-subtype-classifier/
 ├── PROJECT_SUMMARY.md
 ├── LICENSE
 ├── requirements.txt
+├── environment_r.md
 ├── .gitignore
 ├── scripts/
 │   ├── 01_clean_data.py                  # Filter, clean, and split TCGA data
@@ -156,7 +155,8 @@ All four models achieved identical, perfect performance on the internal test set
 | Random Forest | 1.00 | 1.00 | 1.00 | 1.00 |
 | SVM | 1.00 | 1.00 | 1.00 | 1.00 |
 
-*(Suggested figure: internal confusion matrix, `figures/confusion_matrix_tcga.png`)*
+<img width="828" height="678" alt="confusion_matrix_tcga" src="https://github.com/user-attachments/assets/2cc3760c-0537-4825-8a82-dc28ce304301" />
+
 
 This level of performance was investigated for potential data leakage before being accepted (see [Limitations](#limitations) for the full discussion). No leakage was found: the train/test split preceded feature selection, differential expression was run using training data only, and test labels were never used until final evaluation.
 
@@ -181,7 +181,9 @@ This level of performance was investigated for potential data leakage before bei
 | **Actual Basal** | 328 | 32 |
 | **Actual LumA** | 0 | 1,709 |
 
-*(Suggested figures: `figures/confusion_matrix_geo.png`, `figures/roc_curve_geo.png`)*
+<img width="818" height="678" alt="confusion_matrix_geo" src="https://github.com/user-attachments/assets/bc24beb8-33c0-4934-90d4-418ae68dd7b1" />
+<img width="796" height="682" alt="ROC_curve_geo" src="https://github.com/user-attachments/assets/69828936-5e6c-47ff-906e-be11415b2607" />
+
 
 ### Interpretation
 
