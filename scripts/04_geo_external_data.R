@@ -43,6 +43,7 @@ print(dim(expr_filtered))
 dir.create("data_clean", showWarnings = FALSE)
 
 fwrite(expr_filtered, "data_clean/GSE96058_expr_LumA_Basal.csv")
+saveRDS(expr_filtered, "data_clean/GSE96058_expr_LumA_Basal.rds")
 write.csv(pheno_filtered,
           "data_clean/GSE96058_pheno_LumA_Basal.csv",
            row.names = FALSE)
