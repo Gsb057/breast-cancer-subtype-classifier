@@ -85,8 +85,8 @@ breast-cancer-subtype-classifier/
 │   ├── confusion_matrix_geo.png
 │   └── roc_curve_geo.png
 └── docs/
-    ├── algorithm.md                      # Cleaned version of original planning notes
-    └── methodology_notes.md              # Cleaned version of original understanding notes
+    ├── algorithm.md                      # Original planning notes
+    └── methodology_notes.md              # Original understanding notes
 ```
 
 Raw data (`raw_data/`) and intermediate outputs (`output/`, `data_clean/`) are intentionally excluded from version control — see the [Usage](#usage) table above for exactly what each script regenerates and where.
