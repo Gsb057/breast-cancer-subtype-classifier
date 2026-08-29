@@ -80,12 +80,11 @@ breast-cancer-subtype-classifier/
 │   ├── significant_genes.csv             # Differentially expressed genes selected by limma
 │   └── gene_symbol_map.csv               # Frozen TCGA↔HGNC gene symbol lookup table
 ├── figures/
-│   ├── pipeline_workflow.png
 │   ├── confusion_matrix_tcga.png
 │   ├── confusion_matrix_geo.png
-│   └── roc_curve_geo.png
+│   └── ROC_curve_geo.png
 └── docs/
-    ├── algorithm.md                      # Original planning notes
+    ├── algorithm_notes.md                # Original planning notes
     └── methodology_notes.md              # Original understanding notes
 ```
 
