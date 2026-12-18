@@ -1,5 +1,7 @@
 ## Cancer Subtype Prediction
 
+Note: These are my original planning and working notes. Some details — particularly the gene-symbol harmonization step and its gene counts — changed as the pipeline developed. See the README for the final pipeline.
+
 Classifying two subtypes from the given data: **Luminal A** and **Triple Negative**.
 
 - Clean the data
